@@ -1,44 +1,46 @@
-// Service Worker para Creaciones JJ - Notificaciones Push y PWA de Escritorio
-self.addEventListener('install', function(event) {
-  self.skipWaiting();
-});
+// Service Worker — Creaciones JJ Web Pública & Catálogo v2.3.0 (Security Hardened)
+const CACHE_NAME = 'creaciones-jj-web-v2.3.0';
+const STATIC_ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './logo_creaciones_jj.png'
+];
 
-self.addEventListener('activate', function(event) {
-  event.waitUntil(self.clients.claim());
-});
-
-self.addEventListener('fetch', function(event) {
-  event.respondWith(
-    fetch(event.request).catch(function() {
-      return caches.match(event.request);
-    })
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(STATIC_ASSETS.map((a) => cache.add(a).catch(() => {}))))
+      .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener('push', function(event) {
-  let data = { title: 'Alerta de Producción', body: 'Tienes actualizaciones en Creaciones JJ.' };
-  if (event.data) {
-    try { data = event.data.json(); } catch(e) { data.body = event.data.text(); }
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  if (req.url.includes('workers.dev') || req.url.includes('script.google.com') || req.url.includes('dolarapi.com')) {
+    event.respondWith(fetch(req));
+    return;
   }
-  const options = {
-    body: data.body,
-    icon: './logo_creaciones_jj.png',
-    badge: './logo_creaciones_jj.png',
-    vibrate: [200, 100, 200]
-  };
-  event.waitUntil(
-    self.registration.showNotification(data.title, options)
-  );
-});
 
-self.addEventListener('notificationclick', function(event) {
-  event.notification.close();
-  event.waitUntil(
-    clients.matchAll({ type: 'window' }).then(function(clientList) {
-      if (clientList.length > 0) {
-        return clientList[0].focus();
-      }
-      return clients.openWindow('./');
-    })
+  event.respondWith(
+    fetch(req, { cache: 'no-cache' })
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });
