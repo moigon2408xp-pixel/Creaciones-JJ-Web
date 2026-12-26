@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Epilogue:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <style>
     /* VARIABLES Y DESIGN TOKENS */
@@ -837,6 +837,54 @@
       background: var(--surface-container, #f3f4f6);
     }
 
+    /* ESTILOS DE PRECIO, ETIQUETA Y BOTÓN WHATSAPP EN TARJETAS DE CATÁLOGO */
+    .prod-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      margin-bottom: 10px;
+      border-top: 1px dashed var(--outline-variant);
+      gap: 8px;
+    }
+    .prod-price-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .prod-status-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+    }
+    .prod-cta-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .prod-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.34);
+    }
+
   </style>
 </head>
 <body>
@@ -867,6 +915,12 @@
     </button>
     <button class="editor-save-btn" onclick="resetEditsFromStorage()" style="color:#ffcdd2;">
       <i class="fa-solid fa-arrow-rotate-left"></i> Restablecer
+    </button>
+    <button type="button" class="editor-save-btn" onclick="changePublicAdminPin()" title="Cambiar clave de editor">
+      <i class="fa-solid fa-key"></i> Clave
+    </button>
+    <button type="button" class="editor-save-btn" onclick="lockPublicAdminSession()" style="color:#fda4af;" title="Cerrar modo administrador">
+      <i class="fa-solid fa-lock"></i> Salir
     </button>
   </div>
 
@@ -1019,7 +1073,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-1')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Topper de Lujo</span>
-            <img src="./WhatsApp Image 2026-10-03 at 11.02.54.jpeg" alt="Topper 15 Años Glitter Acrílico Espejado" id="prod-img-1" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-03 at 11.02.54.jpeg" alt="Topper 15 Años Glitter Acrílico Espejado" id="prod-img-1" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1042,7 +1096,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-2')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Caja Sorpresa</span>
-            <img src="./WhatsApp Image 2026-10-03 at 11.02.54 (1).jpeg" alt="Caja Maleta de Viaje con Boarding Pass personalizado" id="prod-img-2" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-03 at 11.02.54 (1).jpeg" alt="Caja Maleta de Viaje con Boarding Pass personalizado" id="prod-img-2" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1065,7 +1119,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-3')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Mini Toppers</span>
-            <img src="./WhatsApp Image 2026-10-03 at 11.03.01 (3).jpeg" alt="Set de Toppers para Cupcakes Stray Kids" id="prod-img-3" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-03 at 11.03.01 (3).jpeg" alt="Set de Toppers para Cupcakes Stray Kids" id="prod-img-3" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1088,7 +1142,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-4')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Graduación</span>
-            <img src="./WhatsApp Image 2026-10-03 at 11.03.01 (1).jpeg" alt="Birrete de Grado Decorado 3D" id="prod-img-4" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-03 at 11.03.01 (1).jpeg" alt="Birrete de Grado Decorado 3D" id="prod-img-4" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1111,7 +1165,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-5')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Insumos Pastelería</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.18.jpeg" alt="Crema Chantilly L'Antique e Insumos Dulces" id="prod-img-5" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.18.jpeg" alt="Crema Chantilly L'Antique e Insumos Dulces" id="prod-img-5" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1134,7 +1188,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-6')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Corporativo</span>
-            <img src="./WhatsApp Image 2026-10-03 at 11.03.02 (2).jpeg" alt="Placas y Logos en Acrílico Espejado" id="prod-img-6" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-03 at 11.03.02 (2).jpeg" alt="Placas y Logos en Acrílico Espejado" id="prod-img-6" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1157,7 +1211,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-7')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Brillos y Acabados</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.19 (1).jpeg" alt="Polvos de Hadas y Glitter Comestible Repostería" id="prod-img-7" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.19 (1).jpeg" alt="Polvos de Hadas y Glitter Comestible Repostería" id="prod-img-7" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1180,7 +1234,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-8')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Moldes y Cortes</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.19.jpeg" alt="Cortadores y Moldes para Fondant" id="prod-img-8" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.19.jpeg" alt="Cortadores y Moldes para Fondant" id="prod-img-8" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1203,7 +1257,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-9')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Decoración Dulce</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.20.jpeg" alt="Sprinkles, Perlas Dulces y Grajeas Metalizadas" id="prod-img-9" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.20.jpeg" alt="Sprinkles, Perlas Dulces y Grajeas Metalizadas" id="prod-img-9" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1226,7 +1280,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-10')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Cake Topper 3D</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.21.jpeg" alt="Esferas Acrílicas y Globos Cake Topper 3D" id="prod-img-10" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.21.jpeg" alt="Esferas Acrílicas y Globos Cake Topper 3D" id="prod-img-10" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1249,7 +1303,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-11')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Soportes</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.25.jpeg" alt="Bases para Tortas y Discos MDF Reforzados" id="prod-img-11" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.25.jpeg" alt="Bases para Tortas y Discos MDF Reforzados" id="prod-img-11" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1272,7 +1326,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-12')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Packaging</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.27.jpeg" alt="Cintas y Lazos para Packaging Dulce" id="prod-img-12" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.27.jpeg" alt="Cintas y Lazos para Packaging Dulce" id="prod-img-12" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1295,7 +1349,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-13')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Celebración</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.49 (1).jpeg" alt="Velas Sparkler y Bengalas de Cumpleaños" id="prod-img-13" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.49 (1).jpeg" alt="Velas Sparkler y Bengalas de Cumpleaños" id="prod-img-13" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1318,7 +1372,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-14')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Cajas Visor</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.49.jpeg" alt="Domo y Cajas Transparentes con Acetato Cristal" id="prod-img-14" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.49.jpeg" alt="Domo y Cajas Transparentes con Acetato Cristal" id="prod-img-14" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1341,7 +1395,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-15')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Colorimetría</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.55.50.jpeg" alt="Colorantes en Gel Concentrado Pastelero" id="prod-img-15" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.55.50.jpeg" alt="Colorantes en Gel Concentrado Pastelero" id="prod-img-15" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1364,7 +1418,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-16')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Herramientas</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.56.09.jpeg" alt="Mangas y Boquillas Rusas Repostería" id="prod-img-16" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.56.09.jpeg" alt="Mangas y Boquillas Rusas Repostería" id="prod-img-16" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1387,7 +1441,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-17')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Presentación</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.56.11 (1).jpeg" alt="Capacillos y Pirotines de Lujo Antigrasa" id="prod-img-17" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.56.11 (1).jpeg" alt="Capacillos y Pirotines de Lujo Antigrasa" id="prod-img-17" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1410,7 +1464,7 @@
           <button type="button" class="prod-delete-btn" onclick="deleteProductCard('card-prod-18')">🗑️ Eliminar</button>
           <div class="prod-img-box">
             <span class="prod-cat-badge">Alisado Perfecto</span>
-            <img src="./WhatsApp Image 2026-10-05 at 11.56.11.jpeg" alt="Espátulas y Scrapers para Alisado de Tortas" id="prod-img-18" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+            <img src="./WhatsApp Image 2026-10-05 at 11.56.11.jpeg" alt="Espátulas y Scrapers para Alisado de Tortas" id="prod-img-18" data-editable-img="true" />
           </div>
           <div class="prod-body">
             <div>
@@ -1433,9 +1487,9 @@
       <!-- BOTÓN EXPANDIR / COLAPSAR CATÁLOGO -->
       <div class="catalog-expand-container">
         <button type="button" id="btn-toggle-catalog" class="catalog-expand-btn" onclick="toggleCatalogExpand()">
-          <i class="fa-solid fa-layer-group"></i> <span id="catalog-expand-text">👁️ Ver más productos (+12)</span>
+          <i class="fa-solid fa-layer-group"></i> <span id="catalog-expand-text">Ver más productos (+12)</span>
         </button>
-      </div></div>
+      </div>
     </section>
 
     <!-- ========================================================================
@@ -1548,46 +1602,185 @@
 
   <!-- JAVASCRIPT -->
   <script>
-    // URL OFICIAL DE LA APP DE PRODUCCION (GOOGLE APPS SCRIPT)
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_mIt5VzEOZjKb6znpYXH_T0Q0jJfEqr5UB1Z8l0JpUiHfEC9CuRuK9z2s_Q3lNl6www/exec";
+    // URL OFICIAL DEL BACKEND CLOUDFLARE WORKERS (v2.3.0 Security Hardened)
+    const APPS_SCRIPT_URL = "https://creaciones-jj-api.creacionesjj10.workers.dev";
+
+    function escHtml(val) {
+      return String(val == null ? '' : val).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[c]);
+    }
+
+    function safeImgUrl(url) {
+      const raw = String(url || '').trim();
+      if (/^(https?:\/\/|\.\/|\/|data:image\/(?:jpeg|jpg|png|webp|gif);base64,)/i.test(raw)) return raw;
+      return './WhatsApp Image 2026-10-05 at 11.55.18.jpeg';
+    }
+
+    function sanitizeSafeHtml(dirtyHtml) {
+      const tpl = document.createElement('template');
+      tpl.innerHTML = String(dirtyHtml || '');
+      tpl.content.querySelectorAll('script, iframe, object, embed, link, meta, style, form').forEach((n) => n.remove());
+      tpl.content.querySelectorAll('*').forEach((el) => {
+        Array.from(el.attributes).forEach((attr) => {
+          const name = attr.name.toLowerCase();
+          const val = String(attr.value || '').trim();
+          if (name.startsWith('on')) {
+            const safeHandler = /^(openQuickOrder|deleteProductCard|filterCatalog|toggleCatalogExpand)\(/.test(val);
+            if (!safeHandler) el.removeAttribute(attr.name);
+          } else if ((name === 'href' || name === 'src') && /^\s*(javascript|vbscript):/i.test(val)) {
+            el.removeAttribute(attr.name);
+          }
+        });
+      });
+      return tpl.innerHTML;
+    }
 
     // PWA Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW err:', err));
+        navigator.serviceWorker.register('./sw.js?v=20261225_v230').catch(err => console.log('SW err:', err));
       });
     }
+
+    // Tasa BCV referencial en vivo (no bloqueante)
+    let liveBcvUsdRate = 0;
+    async function loadPublicLiveBcv() {
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 6000);
+        const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial', { cache: 'no-cache', signal: ctrl.signal });
+        clearTimeout(tid);
+        if (!res.ok) return;
+        const data = await res.json();
+        const val = Number(data?.promedio || data?.venta || data?.compra || 0);
+        if (val > 1) {
+          liveBcvUsdRate = Math.round(val * 100) / 100;
+          const el = document.getElementById('bcv-val-display');
+          if (el) el.textContent = 'Bs. ' + liveBcvUsdRate.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+      } catch (e) {}
+    }
+
+    // Pedido rápido por WhatsApp desde tarjetas del catálogo
+    window.openQuickOrder = function(prodName, cat, priceUsd) {
+      const priceVal = Number(priceUsd || 0);
+      const priceStr = priceVal > 0 ? `$${priceVal.toFixed(2)}` : 'Consultar';
+      const bsStr = (priceVal > 0 && liveBcvUsdRate > 0)
+        ? ` (aprox. Bs. ${(priceVal * liveBcvUsdRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`
+        : '';
+      const msg =
+`Hola Creaciones JJ, me interesa ordenar del catálogo web:
+━━━━━━━━━━━━━━━━━━━━
+• Producto: ${prodName}
+• Precio Ref.: ${priceStr}${bsStr}
+━━━━━━━━━━━━━━━━━━━━
+¿Me confirman disponibilidad y tiempo de entrega?`;
+      window.open(`https://wa.me/584141646511?text=${encodeURIComponent(msg)}`, '_blank');
+    };
 
     // Inicialización y Carga de Ediciones
     window.addEventListener('DOMContentLoaded', () => {
       loadCustomProductsFromStorage();
       loadEditsFromStorage();
       loadImagesFromStorage();
+      loadPublicLiveBcv();
     });
 
-    
-    // CONTROL DE SEGURIDAD MODO EDICION (SOLO ADMINISTRADOR MOISES)
+    // CONTROL DE ACCESO EDICIÓN VISUAL (SHA-256 — SIN PIN EN TEXTO PLANO NI PARÁMETROS URL)
     (function initAdminSecurity() {
-      const ADMIN_PIN = "2026";
-      const urlParams = new URLSearchParams(window.location.search);
-      const isLocal = window.location.protocol === "file:" || window.location.hostname === "localhost";
-      const hasUrlKey = urlParams.get("admin") === ADMIN_PIN || window.location.hash === "#admin";
-      const hasStorageAuth = localStorage.getItem("jj_admin_auth") === "true";
+      const DEFAULT_HASH = "ce2ba7d335c9a96a296ded8321fd4d4775dc9dfd3d77baa1ba91695afe24c814";
+      const HASH_STORAGE_KEY = "jj_pub_admin_pin_hash_v2";
+      const SESSION_AUTH_KEY = "jj_pub_admin_session_v2";
 
-      if (isLocal || hasUrlKey || hasStorageAuth) {
+      function sha256Hex(str) {
+        const utf8 = unescape(encodeURIComponent(String(str)));
+        const rrot = (v, a) => (v >>> a) | (v << (32 - a));
+        const maxW = Math.pow(2, 32);
+        const words = [];
+        const bitLen = utf8.length * 8;
+        const hInit = sha256Hex._h || (sha256Hex._h = []);
+        const kInit = sha256Hex._k || (sha256Hex._k = []);
+        if (!hInit.length) {
+          let pc = 0;
+          const comp = {};
+          for (let c = 2; pc < 64; c++) {
+            if (!comp[c]) {
+              for (let i = 0; i < 313; i += c) comp[i] = c;
+              if (pc < 8) hInit[pc] = (Math.pow(c, 0.5) * maxW) | 0;
+              kInit[pc++] = (Math.pow(c, 1 / 3) * maxW) | 0;
+            }
+          }
+        }
+        const h = hInit.slice(0);
+        let pad = utf8 + '\x80';
+        while ((pad.length % 64) !== 56) pad += '\x00';
+        for (let i = 0; i < pad.length; i++) words[i >> 2] |= pad.charCodeAt(i) << ((3 - (i % 4)) * 8);
+        words.push((bitLen / maxW) | 0, bitLen | 0);
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, (j += 16));
+          const oldH = h.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = h[0], e = h[4];
+            const t1 = h[7] + (rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + kInit[i] +
+              (w[i] = i < 16 ? w[i] : (w[i - 16] + (rrot(w15, 7) ^ rrot(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rrot(w2, 17) ^ rrot(w2, 19) ^ (w2 >>> 10))) | 0);
+            const t2 = (rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+            h.unshift((t1 + t2) | 0);
+            h[4] = (h[4] + t1) | 0;
+            h.pop();
+          }
+          for (let i = 0; i < 8; i++) h[i] = (h[i] + oldH[i]) | 0;
+        }
+        let out = '';
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j >= 0; j--) {
+            const b = (h[i] >> (j * 8)) & 255;
+            out += (b < 16 ? '0' : '') + b.toString(16);
+          }
+        }
+        return out;
+      }
+
+      function hashAdminInput(raw) {
+        return sha256Hex("CREACIONES_JJ_PUB_V2:" + String(raw || "").trim());
+      }
+
+      if (sessionStorage.getItem(SESSION_AUTH_KEY) === "true") {
         document.body.classList.add("admin-authorized");
       }
+
+      window.changePublicAdminPin = function() {
+        const nextPin = prompt("Ingresa la nueva clave de edición (mínimo 4 caracteres):");
+        if (!nextPin || nextPin.trim().length < 4) return;
+        const confPin = prompt("Confirma la nueva clave de edición:");
+        if (nextPin.trim() !== String(confPin || "").trim()) {
+          alert("Las claves no coinciden.");
+          return;
+        }
+        localStorage.setItem(HASH_STORAGE_KEY, hashAdminInput(nextPin));
+        alert("Clave de edición actualizada y cifrada con SHA-256.");
+      };
+
+      window.lockPublicAdminSession = function() {
+        sessionStorage.removeItem(SESSION_AUTH_KEY);
+        localStorage.removeItem("jj_admin_auth");
+        document.body.classList.remove("admin-authorized", "editor-mode-active");
+        document.querySelectorAll('[data-editable="true"]').forEach(el => { el.contentEditable = "false"; });
+      };
 
       window.addEventListener("keydown", (e) => {
         if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "e") {
           e.preventDefault();
-          const pass = prompt("🔐 Ingrese PIN de Administrador de Creaciones JJ:");
-          if (pass === ADMIN_PIN) {
-            localStorage.setItem("jj_admin_auth", "true");
+          const pass = prompt("Clave de administración de catálogo:");
+          if (pass === null) return;
+          const expected = localStorage.getItem(HASH_STORAGE_KEY) || DEFAULT_HASH;
+          if (hashAdminInput(pass) === expected) {
+            sessionStorage.setItem(SESSION_AUTH_KEY, "true");
             document.body.classList.add("admin-authorized");
-            alert("✅ Modo Administrador activado. Ya puedes editar el contenido.");
-          } else if (pass !== null) {
-            alert("❌ PIN incorrecto.");
+            alert("Modo de edición habilitado para esta sesión.");
+          } else {
+            alert("Clave incorrecta.");
           }
         }
       });
@@ -1689,7 +1882,7 @@
           for (let id in edits) {
             const el = document.getElementById(id);
             if (el) {
-              if (edits[id].html !== undefined) el.innerHTML = edits[id].html;
+              if (edits[id].html !== undefined) el.innerHTML = sanitizeSafeHtml(edits[id].html);
               if (edits[id].color) {
                 el.style.color = edits[id].color;
                 el.querySelectorAll('i, svg').forEach(ic => ic.style.color = edits[id].color);
@@ -1710,7 +1903,7 @@
           const edits = JSON.parse(savedV1);
           for (let id in edits) {
             const el = document.getElementById(id);
-            if (el) el.innerHTML = edits[id];
+            if (el) el.innerHTML = sanitizeSafeHtml(edits[id]);
           }
         } catch(e) {}
       }
@@ -1723,15 +1916,40 @@
       }
     }
 
-    // Filtro del Catálogo
+    // Filtro del Catálogo (mapeo exacto de categorías y expansión automática al filtrar)
     function filterCatalog(category, btn) {
       document.querySelectorAll('.cat-filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
+
+      const catAlias = {
+        caja: ['caja', 'cajas'],
+        birrete: ['birrete', 'birretes'],
+        reposteria: ['reposteria', 'pasteleria'],
+        topper: ['topper'],
+        kpop: ['kpop']
+      };
 
       const cards = document.querySelectorAll('.prod-card');
       cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-cat') === category) {
+        const cardCat = String(card.getAttribute('data-cat') || '').toLowerCase();
+        const cardText = String(card.textContent || '').toLowerCase();
+        let match = false;
+
+        if (category === 'all') {
+          match = isCatalogExpanded || !card.classList.contains('catalog-item-hidden');
+        } else if (category === 'kpop') {
+          match = cardCat === 'kpop' || cardText.includes('k-pop') || cardText.includes('stray kids') || cardText.includes('cupcake');
+        } else {
+          const allowed = catAlias[category] || [category];
+          match = allowed.includes(cardCat);
+        }
+
+        if (match) {
           card.style.display = 'flex';
+          if (category !== 'all' && card.classList.contains('catalog-item-hidden')) {
+            card.classList.remove('catalog-item-hidden');
+            card.classList.add('catalog-item-revealed');
+          }
         } else {
           card.style.display = 'none';
         }
@@ -1756,38 +1974,39 @@
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Registrando en taller de Creaciones JJ...`;
 
-      // 1. Payload para la App de Producción de Creaciones JJ asignado a Julieta
-      const gasPayload = {
-        action: "profile_create_order",
+      // 1. Payload público seguro (el servidor valida campos, asigna a Julieta, fuerza Pendiente y recalcula precio desde D1)
+      const publicPayload = {
+        action: "public_create_order",
         cliente: client,
         telefono: phone,
         tipo: cat,
         motivo: theme + (nameText ? ` (Nombre: ${nameText})` : ""),
         fechaEntrega: date,
-        horaEntrega: "18:00",
-        responsable: "Julieta", // Asignado directamente a Julieta
-        descripcion: (notes ? notes + " • " : "") + "[Pedido Web Automático - Asignado a Julieta]",
-        origen: "Web PWA Bio-Link",
-        estado: "Pendiente"
+        descripcion: notes,
+        origen: "Web PWA Bio-Link"
       };
 
-      // 2. Envío asíncrono a Google Apps Script
+      // 2. Envío autenticado CORS al endpoint público del Worker
+      let registeredOrderId = "";
       try {
-        fetch(APPS_SCRIPT_URL, {
+        const resp = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(gasPayload)
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(publicPayload)
         });
+        const resJson = await resp.json().catch(() => null);
+        if (resp.ok && resJson && resJson.ok && resJson.id) {
+          registeredOrderId = String(resJson.id);
+        }
       } catch (err) {
-        console.warn("GAS fetch error (fallback WhatsApp activado):", err);
+        console.warn("Public order fetch error (fallback WhatsApp activado):", err);
       }
 
       // 3. Formatear mensaje para WhatsApp (Limpio y Ejecutivo)
       const waMessage = 
 `🎨 *NUEVO PEDIDO - CREACIONES JJ* 🎨
 ━━━━━━━━━━━━━━━━━━━━
-👤 *Cliente:* ${client}
+${registeredOrderId ? `🆔 *Referencia:* ${registeredOrderId}\n` : ''}👤 *Cliente:* ${client}
 📞 *Teléfono:* ${phone}
 📦 *Tipo de Trabajo:* ${cat}
 🎈 *Temática:* ${theme}
@@ -1799,9 +2018,9 @@ ${notes ? `📝 *Detalles:* ${notes}
 
       const whatsappUrl = `https://wa.me/584141646511?text=${encodeURIComponent(waMessage)}`;
 
-      // 4. Mostrar confirmación en pantalla
+      // 4. Mostrar confirmación en pantalla (escapando valores dinámicos)
       alertBox.className = "order-status-alert success";
-      alertBox.innerHTML = `🎉 <strong>¡Pedido registrado exitosamente!</strong> Se ha ingresado en la app del taller asignado a <strong>Julieta</strong> y abriendo WhatsApp...`;
+      alertBox.innerHTML = `🎉 <strong>¡Pedido registrado exitosamente${registeredOrderId ? ' (' + escHtml(registeredOrderId) + ')' : ''}!</strong> Se ha ingresado en la app del taller asignado a <strong>Julieta</strong> y abriendo WhatsApp...`;
       
       setTimeout(() => {
         window.open(whatsappUrl, '_blank');
@@ -1977,30 +2196,38 @@ ${notes ? `📝 *Detalles:* ${notes}
       const desc = prompt("Descripción breve del producto:", "Personalizado en taller Creaciones JJ") || "Personalizado en taller Creaciones JJ";
       const imgPath = prompt("Ruta o nombre de la foto (o déjalo en blanco para cambiarlo después):", "./WhatsApp Image 2026-10-05 at 11.55.18.jpeg") || "./WhatsApp Image 2026-10-05 at 11.55.18.jpeg";
 
-      const grid = document.getElementById('main-catalog-grid');
+      const grid = document.getElementById('products-catalog-grid');
+      if (!grid) return;
       const newId = 'card-custom-' + Date.now();
+      const safeCat = escHtml(cat.trim());
+      const safeTitle = escHtml(title.trim());
+      const safeDesc = escHtml(desc.trim());
+      const safePrice = escHtml(price.trim());
+      const parsedNumPrice = Number(String(price).replace(/[^0-9.]/g, '')) || 0;
+      const cleanImg = escHtml(safeImgUrl(imgPath));
+
       const newCard = document.createElement('div');
       newCard.className = 'prod-card';
-      newCard.setAttribute('data-cat', cat);
+      newCard.setAttribute('data-cat', cat.trim().toLowerCase());
       newCard.id = newId;
 
       newCard.innerHTML = `
-        <button type="button" class="prod-delete-btn" onclick="deleteProductCard('${newId}')">🗑️ Eliminar</button>
+        <button type="button" class="prod-delete-btn" onclick="deleteProductCard('${newId}')">Eliminar</button>
         <div class="prod-img-box">
-          <span class="prod-cat-badge">${cat.toUpperCase()}</span>
-          <img src="${imgPath}" alt="${title}" id="img-${newId}" data-editable-img="true" title="Clic en Modo Edición para cambiar foto" />
+          <span class="prod-cat-badge">${safeCat.toUpperCase()}</span>
+          <img src="${cleanImg}" alt="${safeTitle}" id="img-${newId}" data-editable-img="true" />
         </div>
         <div class="prod-body">
           <div>
-            <h3 class="prod-title" data-editable="true" id="title-${newId}">${title}</h3>
-            <p class="prod-desc" data-editable="true" id="desc-${newId}">${desc}</p>
+            <h3 class="prod-title" data-editable="true" id="title-${newId}">${safeTitle}</h3>
+            <p class="prod-desc" data-editable="true" id="desc-${newId}">${safeDesc}</p>
           </div>
           <div>
             <div class="prod-price-row">
-              <span class="prod-price-val" data-editable="true" id="price-${newId}">${price}</span>
+              <span class="prod-price-val" data-editable="true" id="price-${newId}">${safePrice}</span>
               <span class="prod-status-tag stock">Nuevo</span>
             </div>
-            <button class="prod-cta-btn" onclick="openQuickOrder('${title}', '${cat}', 10.00)"><i class="fa-brands fa-whatsapp"></i> <span data-editable="true">Pedir por WhatsApp</span>
+            <button type="button" class="prod-cta-btn" data-prod-name="${safeTitle}" data-prod-cat="${safeCat}" data-prod-price="${parsedNumPrice}" onclick="openQuickOrder(this.dataset.prodName, this.dataset.prodCat, Number(this.dataset.prodPrice || 0))"><i class="fa-brands fa-whatsapp"></i> <span data-editable="true">Pedir por WhatsApp</span>
             </button>
           </div>
         </div>
@@ -2008,11 +2235,11 @@ ${notes ? `📝 *Detalles:* ${notes}
 
       grid.prepend(newCard);
       saveCustomProductsToStorage();
-      alert("✅ ¡Nuevo producto agregado al catálogo! Recuerda presionar 'Guardar Cambios'.");
+      alert("Nuevo producto agregado al catálogo. Recuerda presionar 'Guardar Cambios'.");
     };
 
     function saveCustomProductsToStorage() {
-      const grid = document.getElementById('main-catalog-grid');
+      const grid = document.getElementById('products-catalog-grid');
       if (grid) {
         localStorage.setItem('creaciones_jj_catalog_custom_v3', grid.innerHTML);
       }
@@ -2021,8 +2248,8 @@ ${notes ? `📝 *Detalles:* ${notes}
     function loadCustomProductsFromStorage() {
       const saved = localStorage.getItem('creaciones_jj_catalog_custom_v3');
       if (saved) {
-        const grid = document.getElementById('main-catalog-grid');
-        if (grid) grid.innerHTML = saved;
+        const grid = document.getElementById('products-catalog-grid');
+        if (grid) grid.innerHTML = sanitizeSafeHtml(saved);
       }
     }
 
