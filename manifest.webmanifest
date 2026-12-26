@@ -1,14 +1,14 @@
 {
-  "name": "Creaciones JJ – Prioridad Producción",
+  "name": "Creaciones JJ — Catálogo Digital & Pedidos",
   "short_name": "Creaciones JJ",
-  "description": "Sistema de gestión de producción para Creaciones JJ – Ochoa & Risquez",
+  "description": "Taller de Papelería Creativa, Toppers 3D, Cajas Temáticas, Birretes e Insumos de Repostería en San Francisco, Zulia.",
   "start_url": "./index.html",
   "display": "standalone",
   "scope": "./",
-  "background_color": "#1a1a2e",
-  "theme_color": "#1a1a2e",
-  "orientation": "any",
-  "categories": ["business", "productivity"],
+  "background_color": "#fdf9f6",
+  "theme_color": "#006a46",
+  "orientation": "portrait-primary",
+  "categories": ["shopping", "business"],
   "icons": [
     {
       "src": "./logo_creaciones_jj.png",
